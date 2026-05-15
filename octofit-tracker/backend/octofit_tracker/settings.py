@@ -26,7 +26,8 @@ SECRET_KEY = 'django-insecure-wd194kzt^%+du@+=xwqm8i@_k1#zvq*r%2vmwged02eanin2_(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -49,6 +50,8 @@ INSTALLED_APPS = [
     'activities',
     'teams',
     'leaderboard',
+    'workouts',
+    'octofit_tracker',
 ]
 
 MIDDLEWARE = [
@@ -83,26 +86,18 @@ TEMPLATES = [
 WSGI_APPLICATION = 'octofit_tracker.wsgi.application'
 
 
+
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
-USE_MONGO = os.environ.get('USE_MONGO', '0') == '1'
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'djongo',
+        'NAME': 'octofit_db',
+        'CLIENT': {
+            'host': 'mongodb://localhost:27017',
+        },
     }
 }
-
-if USE_MONGO:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'djongo',
-            'NAME': os.environ.get('MONGO_DB_NAME', 'octofit_tracker'),
-            'CLIENT': {
-                'host': os.environ.get('MONGO_HOST', 'mongodb://localhost:27017'),
-            },
-        }
-    }
 
 
 # Password validation
@@ -143,6 +138,7 @@ REST_FRAMEWORK = {
 }
 
 
+
 # Internationalization
 # https://docs.djangoproject.com/en/4.1/topics/i18n/
 
@@ -153,6 +149,12 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 
 USE_TZ = True
+
+# CORS settings
+CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_HEADERS = ['*']
+CORS_ALLOW_METHODS = ['*']
 
 
 # Static files (CSS, JavaScript, Images)
